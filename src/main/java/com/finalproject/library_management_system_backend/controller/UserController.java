@@ -1,6 +1,7 @@
 package com.finalproject.library_management_system_backend.controller;
 
 import com.finalproject.library_management_system_backend.dtos.RegisterUserRequest;
+import com.finalproject.library_management_system_backend.dtos.UpdateUserRequest;
 import com.finalproject.library_management_system_backend.dtos.UserDto;
 import com.finalproject.library_management_system_backend.mappers.UserMapper;
 import com.finalproject.library_management_system_backend.repositories.UserRepository;
@@ -33,5 +34,15 @@ public class UserController {
     @GetMapping("/user-details")
     public UserDto getMyUserDetails(Principal principal) {
         return userService.getUserDetailsByEmail(principal.getName());
+    }
+
+    @PutMapping("/user-details")
+    public UserDto updateMyUserDetails(Principal principal, @RequestBody UpdateUserRequest request) {
+        return userService.updateUserByEmail(principal.getName(), request);
+    }
+
+    @GetMapping("/{id}")
+    public UserDto getUserById(@PathVariable Long id) {
+        return userService.getUserById(id);
     }
 }
